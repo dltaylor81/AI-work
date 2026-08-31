@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Case study: AI-assisted technical diagnosis across Fedora Linux, ProtonVPN, system proxy behavior, and Brave Secure DNS.">
+<title>Technical Diagnosis — Daniel Taylor</title>
+<style>
+:root{
+  --bg:#f6f6f2; --paper:#ffffff; --ink:#171816; --muted:#5d625d; --line:#d9ddd7;
+  --accent:#243f35; --soft:#edf1ed; --code:#f2f4f1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.58}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{width:min(1000px,calc(100% - 36px));margin:0 auto}
+header{padding:64px 0 38px;border-bottom:1px solid var(--line)}
+.kicker{font-size:.77rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-size:clamp(2.35rem,6vw,4.6rem);line-height:.98;letter-spacing:-.05em;margin:0;max-width:900px}
+.lede{font-size:clamp(1.05rem,2.2vw,1.28rem);max-width:820px;color:var(--muted);margin:24px 0 0}
+nav{display:flex;flex-wrap:wrap;gap:16px;padding:16px 0;font-size:.92rem}
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(1.65rem,3vw,2.35rem);letter-spacing:-.035em;margin:0 0 20px}
+h3{font-size:1.12rem;margin:0 0 8px;letter-spacing:-.015em}
+p{margin:0 0 14px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px}
+.small{font-size:.9rem;color:var(--muted)}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:19px}
+.label{font-size:.72rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.tag{font-size:.76rem;padding:5px 8px;border-radius:7px;background:var(--soft);border:1px solid var(--line)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.12em .35em;border-radius:4px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:16px;overflow:auto;font-size:.9rem}
+.timeline{display:grid;gap:12px;margin-top:18px}
+.step{display:grid;grid-template-columns:90px 1fr;gap:16px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px}
+.step-num{font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.result{display:inline-block;margin-top:8px;font-size:.8rem;font-weight:750;background:var(--soft);border:1px solid var(--line);padding:5px 8px;border-radius:7px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:13px 14px;border-bottom:1px solid var(--line)}
+th{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}
+.flow span{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.83rem;font-weight:700}
+.flow b{color:var(--muted)}
+ul{margin:8px 0 0;padding-left:20px}
+li{margin:6px 0}
+footer{padding:38px 0 56px;color:var(--muted);font-size:.9rem}
+strong{font-weight:760}
+@media(max-width:780px){
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .step{grid-template-columns:1fr;gap:5px}
+  header{padding-top:42px}
+}
+@media print{
+  body{background:#fff;font-size:10.5pt}.wrap{width:100%;max-width:none}
+  nav{display:none}section{padding:27px 0}.card,.note,.step{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">Case Study 02 · Technical Diagnosis</div>
+    <h1>Iterative Diagnosis Across Linux, VPN, Proxy &amp; Browser DNS</h1>
+    <p class="lede">A resolved troubleshooting case showing how human observation and AI-assisted hypothesis generation were used to narrow a multi-layer networking problem without staying attached to the first explanation.</p>
+    <nav><a href="index.html">← Portfolio</a><a href="#problem">Problem</a><a href="#sequence">Diagnostic sequence</a><a href="#evidence">Evidence updates</a><a href="#division">Division of labor</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+<section id="problem">
+  <h2>The problem</h2>
+  <div class="grid-2">
+    <div>
+      <p>A Fedora laptop using ProtonVPN could not reach a satisfactory browsing state. The failure crossed several networking layers, so there was no single obvious place to assign blame.</p>
+      <p>Possible contributors included <strong>IPv6 routing, VPN behavior, the operating system's proxy path, and Brave's DNS handling</strong>. The practical objective was not to prove a preferred theory; it was to get the connection working normally while using each test result to narrow the problem.</p>
+      <div class="tags">
+        <span class="tag">Fedora Linux</span>
+        <span class="tag">ProtonVPN</span>
+        <span class="tag">Brave Browser</span>
+        <span class="tag">IPv6</span>
+        <span class="tag">proxy</span>
+        <span class="tag">DNS</span>
+      </div>
+    </div>
+    <div class="note">
+      <strong>Diagnostic principle</strong>
+      <p class="small" style="margin-top:8px">A failed test is not wasted effort. If an intervention changes nothing, it eliminates or weakens one explanation. If it changes the symptom without fully solving the problem, the new behavior becomes evidence about which layer to inspect next.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Why this was a useful AI-assisted debugging problem</h2>
+  <div class="grid-3">
+    <div class="card"><h3>Multiple layers</h3><p class="small">VPN tunneling, IP routing, OS proxy settings, browser behavior, and DNS resolution can interact while presenting as one vague “internet problem.”</p></div>
+    <div class="card"><h3>Incomplete observability</h3><p class="small">No single symptom identified the responsible layer. The system had to be interrogated through configuration checks and controlled changes.</p></div>
+    <div class="card"><h3>Model revision</h3><p class="small">The first plausible hypothesis did not solve the issue. Progress required updating the model rather than repeating or defending the initial theory.</p></div>
+  </div>
+</section>
+
+<section id="sequence">
+  <h2>Diagnostic sequence</h2>
+  <div class="timeline">
+    <div class="step">
+      <div class="step-num">Step 01</div>
+      <div>
+        <h3>Inspect the network state</h3>
+        <p>IPv6 routing was inspected using system-level evidence rather than guessing from browser behavior alone.</p>
+        <pre>ip -6 route</pre>
+        <span class="result">Result: IPv6 became a plausible test target</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">Step 02</div>
+      <div>
+        <h3>Test the IPv6 hypothesis</h3>
+        <p>IPv6 was disabled as a troubleshooting test.</p>
+        <span class="result">Result: the connection problem remained</span>
+        <p class="small" style="margin-top:10px">Model update: IPv6 alone was not sufficient to explain the failure. The hypothesis was weakened instead of being treated as the answer because it sounded technically plausible.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">Step 03</div>
+      <div>
+        <h3>Change the system proxy path</h3>
+        <p>Turning on the computer's proxy setting changed the behavior: browsing became possible.</p>
+        <span class="result">Result: connectivity restored, but performance became very slow</span>
+        <p class="small" style="margin-top:10px">Model update: this was not a complete solution, but it was highly informative. The failure had shifted from “cannot connect normally” to “can connect through this path, but with severe latency.”</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">Step 04</div>
+      <div>
+        <h3>Use the browser-specific symptom</h3>
+        <p>Because the connection now worked but browsing remained abnormally slow, attention shifted from broad network availability toward Brave's own network-resolution behavior.</p>
+        <span class="result">Result: browser DNS behavior became the next discriminating variable</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">Step 05</div>
+      <div>
+        <h3>Disable Brave Secure DNS</h3>
+        <p>Brave's Secure DNS setting was turned off.</p>
+        <span class="result">Result: pages returned to normal loading speed</span>
+        <p class="small" style="margin-top:10px">The practical problem was resolved. The evidence supported a configuration interaction involving browser-level Secure DNS strongly enough to stop troubleshooting, without claiming more protocol-level certainty than the tests established.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="evidence">
+  <h2>How each result changed the working model</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Test</th><th>Observed result</th><th>Reasoning update</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Inspect IPv6 routes</td>
+          <td>IPv6 was active and worth testing.</td>
+          <td>Generated a plausible hypothesis; did not establish causation.</td>
+        </tr>
+        <tr>
+          <td>Disable IPv6</td>
+          <td>Problem persisted.</td>
+          <td>Reject IPv6 as a sufficient explanation and move on.</td>
+        </tr>
+        <tr>
+          <td>Enable system proxy</td>
+          <td>Connection worked, but browsing slowed considerably.</td>
+          <td>Treat partial improvement as evidence about the network path, not as “fixed.”</td>
+        </tr>
+        <tr>
+          <td>Disable Brave Secure DNS</td>
+          <td>Normal page-loading speed returned.</td>
+          <td>Stop at the simplest explanation consistent with the observed configuration changes.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>The transferable reasoning pattern</h2>
+  <div class="flow">
+    <span>Observe</span><b>→</b>
+    <span>Generate hypothesis</span><b>→</b>
+    <span>Change one variable</span><b>→</b>
+    <span>Measure result</span><b>→</b>
+    <span>Update model</span><b>→</b>
+    <span>Choose next discriminating test</span>
+  </div>
+  <div class="grid-2" style="margin-top:20px">
+    <div class="card">
+      <h3>What did not happen</h3>
+      <ul>
+        <li>the first plausible explanation was not promoted to certainty</li>
+        <li>a failed intervention was not repeated without new evidence</li>
+        <li>partial success was not confused with full resolution</li>
+        <li>the troubleshooting did not expand indefinitely after normal behavior returned</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What did happen</h3>
+      <ul>
+        <li>system evidence was collected</li>
+        <li>hypotheses were tested sequentially</li>
+        <li>negative results reduced the search space</li>
+        <li>new symptoms redirected attention to a different layer</li>
+        <li>the final claim was kept narrower than the available evidence</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="division">
+  <h2>Human–AI division of labor</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Human responsibility</h3>
+      <ul>
+        <li>observe the actual machine and report what changed</li>
+        <li>run commands and configuration tests</li>
+        <li>distinguish “still broken,” “different,” and “resolved”</li>
+        <li>reject suggestions that do not match the evidence</li>
+        <li>decide when the practical problem is solved</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>AI contribution</h3>
+      <ul>
+        <li>generate plausible causes across several system layers</li>
+        <li>interpret command output and reported symptoms</li>
+        <li>propose discriminating next tests</li>
+        <li>revise hypotheses when interventions fail</li>
+        <li>help maintain continuity across the troubleshooting sequence</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>What this case demonstrates professionally</h2>
+  <p>The value of this case is not specialized expertise in one VPN product. It demonstrates a general method for working with AI on real systems where the model cannot directly observe the environment: <strong>the human supplies ground truth, the AI supplies analytical breadth, and both sides iterate against evidence.</strong></p>
+  <div class="tags">
+    <span class="tag">technical QA</span>
+    <span class="tag">root-cause investigation</span>
+    <span class="tag">hypothesis testing</span>
+    <span class="tag">Linux troubleshooting</span>
+    <span class="tag">AI-assisted debugging</span>
+    <span class="tag">evidence-based iteration</span>
+    <span class="tag">uncertainty calibration</span>
+  </div>
+</section>
+
+<section>
+  <h2>Result</h2>
+  <div class="note">
+    <strong>Resolved state:</strong>
+    <p style="margin-top:8px">The connection became usable after enabling the system proxy, and normal browsing performance returned after Brave Secure DNS was disabled. The failed IPv6 intervention and the proxy's partial improvement were retained as evidence in the reasoning chain rather than discarded as irrelevant detours.</p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Daniel Taylor · Applied AI Evaluation, Research &amp; Systems Analysis · Case Study 02</div></footer>
+</body>
+</html>
