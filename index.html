@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Daniel Taylor — Applied AI Evaluation, Research, Systems Analysis, and Workflow Design portfolio.">
+<title>Daniel Taylor — Applied AI Work Samples</title>
+<style>
+:root{
+  --bg:#f6f6f2; --paper:#ffffff; --ink:#171816; --muted:#5d625d; --line:#d9ddd7;
+  --accent:#243f35; --soft:#edf1ed; --code:#f2f4f1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.58}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{width:min(1080px,calc(100% - 36px));margin:0 auto}
+header{padding:72px 0 44px;border-bottom:1px solid var(--line)}
+.kicker{font-size:.77rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-size:clamp(2.45rem,7vw,5.3rem);line-height:.96;letter-spacing:-.055em;margin:0;max-width:920px;font-weight:780}
+.lede{font-size:clamp(1.08rem,2.4vw,1.35rem);max-width:800px;color:var(--muted);margin:26px 0 0}
+.roleline{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:.84rem;background:var(--paper)}
+nav{display:flex;flex-wrap:wrap;gap:16px;padding:16px 0;font-size:.92rem}
+section{padding:54px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.035em;margin:0 0 22px}
+h3{font-size:1.15rem;margin:0 0 8px;letter-spacing:-.015em}
+p{margin:0 0 14px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card p:last-child{margin-bottom:0}
+.small{font-size:.9rem;color:var(--muted)}
+.method{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:24px}
+.method div{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:15px 12px;text-align:center;font-weight:750;font-size:.88rem}
+.case{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:28px;margin:18px 0}
+.case-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;margin-bottom:18px}
+.case-num{font-size:.77rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.status{font-size:.75rem;border:1px solid var(--line);border-radius:999px;padding:5px 9px;white-space:nowrap;color:var(--muted)}
+.case-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px}
+.label{font-size:.72rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.quote{background:var(--code);border-left:3px solid var(--accent);padding:15px 17px;border-radius:0 8px 8px 0;font-size:.96rem;margin:10px 0}
+ul{margin:8px 0 0;padding-left:20px}
+li{margin:6px 0}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.tag{font-size:.76rem;padding:5px 8px;border-radius:7px;background:var(--soft);border:1px solid var(--line)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
+.flow span{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.83rem;font-weight:700}
+.flow b{color:var(--muted)}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:19px}
+footer{padding:38px 0 56px;color:var(--muted);font-size:.9rem}
+strong{font-weight:760}
+@media(max-width:780px){.grid-2,.grid-3,.case-grid{grid-template-columns:1fr}.method{grid-template-columns:1fr 1fr}.case-head{display:block}.status{display:inline-block;margin-top:10px}header{padding-top:46px}}
+@media print{
+  body{background:#fff;font-size:10.5pt}.wrap{width:100%;max-width:none}header{padding-top:20px}.case,.card{break-inside:avoid}nav{display:none}section{padding:28px 0}.method div,.card,.case,.note{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">Applied AI Work Samples</div>
+    <h1>Daniel Taylor</h1>
+    <p class="lede">I use AI as part of a disciplined problem-solving workflow: frame ambiguous problems, compare and evaluate outputs, structure research, test hypotheses, identify failure modes, and convert the result into something usable.</p>
+    <div class="roleline">
+      <span class="pill">AI Evaluation</span><span class="pill">AI QA / Model Quality</span><span class="pill">Research & Synthesis</span><span class="pill">Systems Analysis</span><span class="pill">AI Workflow Design</span>
+    </div>
+    <nav><a href="#approach">Approach</a><a href="#samples">Work samples</a><a href="#capabilities">Capabilities</a><a href="#fit">Role fit</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+<section id="approach">
+  <h2>Human judgment at the center</h2>
+  <div class="grid-2">
+    <div>
+      <p>I am most useful where the problem is not fully specified and the output has to be <strong>judged, corrected, or organized</strong> rather than merely generated. I use AI for breadth, iteration, comparison, drafting, and tool assistance; I retain responsibility for framing, validation, error detection, and final selection.</p>
+      <p>This portfolio is deliberately transparent about that division of labor. The work samples below are examples of <strong>human–AI collaborative problem solving</strong>, not claims that AI was absent from the process.</p>
+    </div>
+    <div class="note">
+      <strong>Working principle</strong>
+      <p class="small" style="margin-top:8px">Use AI to expand the possibility space and reduce mechanical workload. Use human judgment to determine what is true, relevant, coherent, and worth implementing.</p>
+    </div>
+  </div>
+  <div class="method" aria-label="Problem solving method">
+    <div>1. FRAME</div><div>2. EXPAND</div><div>3. TEST</div><div>4. JUDGE</div><div>5. IMPLEMENT</div>
+  </div>
+</section>
+
+<section id="samples">
+  <h2>Selected work samples</h2>
+
+  <article class="case">
+    <div class="case-head"><div><div class="case-num">Case 01</div><h3>LLM Response Evaluation & Reasoning Quality</h3></div><span class="status">Evaluation practice set</span></div>
+    <div class="case-grid">
+      <div>
+        <div class="label">Problem</div>
+        <p>Compare competing AI answers, identify the stronger response, and explain the decision clearly without over-writing the rationale.</p>
+        <div class="label">What I focused on</div>
+        <ul>
+          <li>factual correctness versus plausible-sounding claims</li>
+          <li>whether evidence actually supports the conclusion</li>
+          <li>unwarranted certainty and premature diagnosis</li>
+          <li>single-point-of-failure reasoning and practical risk</li>
+          <li>concise explanations that name the decisive issue</li>
+        </ul>
+        <div class="tags"><span class="tag">comparative evaluation</span><span class="tag">logical validity</span><span class="tag">uncertainty calibration</span><span class="tag">clear rationale</span></div>
+      </div>
+      <div>
+        <div class="label">Evaluator-style examples</div>
+        <div class="quote">“Response B is better because a fan making noise doesn't prove that it is broken. Response A jumps from an observation to a diagnosis without ruling out other plausible causes.”</div>
+        <div class="quote">“For most people, one external SSD may be sufficient in ordinary use, but it is still a single point of failure. Multiple backups are the stronger recommendation.”</div>
+        <p class="small">The goal is not maximal explanation. It is to identify the controlling error and state it in a form another reviewer can audit.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="case-head"><div><div class="case-num">Case 02</div><h3>Iterative Technical Diagnosis: Fedora, VPN, Browser Networking</h3></div><span class="status">Resolved troubleshooting case</span></div>
+    <div class="case-grid">
+      <div>
+        <div class="label">Problem</div>
+        <p>A VPN connection on a Fedora laptop was unreliable or slow. Several layers could plausibly be responsible: IPv6 routing, system proxy behavior, VPN configuration, or browser DNS handling.</p>
+        <div class="label">Diagnostic loop</div>
+        <div class="flow"><span>Observe failure</span><b>→</b><span>Test IPv6 hypothesis</span><b>→</b><span>Reject</span><b>→</b><span>Test proxy</span><b>→</b><span>Connection works but slow</span><b>→</b><span>Isolate browser DNS</span></div>
+        <p>The key step was treating each result as evidence that updates the model rather than continuing to defend the first hypothesis.</p>
+      </div>
+      <div>
+        <div class="label">Outcome</div>
+        <p>Disabling the browser's Secure DNS feature removed the slowdown and restored normal page loading. The earlier IPv6 change had not fixed the issue; proxy behavior provided a useful intermediate clue but was not the root cause.</p>
+        <div class="label">What this demonstrates</div>
+        <ul><li>layered systems reasoning</li><li>hypothesis testing</li><li>using negative results productively</li><li>isolating interacting components</li><li>stopping once the causal explanation fits the observations</li></ul>
+        <div class="tags"><span class="tag">Linux</span><span class="tag">networking</span><span class="tag">root-cause analysis</span><span class="tag">human-AI debugging</span></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="case-head"><div><div class="case-num">Case 03</div><h3>Research Architecture: Making a Complex Technical Field Legible</h3></div><span class="status">Research / documentation sample</span></div>
+    <div class="case-grid">
+      <div>
+        <div class="label">Challenge</div>
+        <p>Build a rigorous, non-specialist explanation of cybernetics without reducing it to vague “systems thinking,” burying the reader in mathematics, or allowing adjacent concepts to blur together.</p>
+        <div class="label">Architecture</div>
+        <ul>
+          <li>define the reader outcome before drafting</li>
+          <li>identify central questions and required concepts</li>
+          <li>maintain explicit distinctions: feedback vs. command, regulation vs. domination, homeostasis vs. adaptation, system vs. environment</li>
+          <li>specify exclusions to prevent scope drift</li>
+          <li>use examples as tests of conceptual clarity</li>
+          <li>set chapter-level success criteria before prose generation</li>
+        </ul>
+      </div>
+      <div>
+        <div class="label">Why it matters</div>
+        <p>This is the same underlying task found in technical documentation, policy analysis, knowledge-base design, and AI-assisted research: preserve the structure of a difficult domain while translating it for a different audience.</p>
+        <div class="label">Quality controls</div>
+        <div class="quote">Preserve conceptual integrity. Prevent false equivalence. Distinguish informative error from simple failure. Make the structure readable without flattening the subject.</div>
+        <div class="tags"><span class="tag">research synthesis</span><span class="tag">information architecture</span><span class="tag">scope control</span><span class="tag">technical communication</span></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="case-head"><div><div class="case-num">Case 04</div><h3>AI Production Workflow Design for Long-Form Research</h3></div><span class="status">Workflow / process design</span></div>
+    <div class="case-grid">
+      <div>
+        <div class="label">Problem</div>
+        <p>Large AI-assisted writing projects drift when generation begins before structure, source requirements, exclusions, and quality controls are stable. The solution was to design a gated production system rather than ask for “a book” in one pass.</p>
+        <div class="label">Six-phase workflow</div>
+        <div class="flow"><span>Canonical structure</span><b>→</b><span>Chapter skeletons</span><b>→</b><span>Core-ideas expansion</span><b>→</b><span>Drafting</span><b>→</b><span>Revision / alignment</span><b>→</b><span>Supporting artifacts</span></div>
+      </div>
+      <div>
+        <div class="label">Control mechanisms</div>
+        <ul>
+          <li>no prose drafting before the skeleton is approved</li>
+          <li>each section has purpose, claims, examples, exclusions, and tone constraints</li>
+          <li>revision explicitly checks drift, redundancy, overstatement, inconsistency, and conceptual bleed</li>
+          <li>source files are treated as canonical inputs rather than regenerated from memory</li>
+        </ul>
+        <p class="small">This sample demonstrates workflow orchestration: designing the process through which AI contributes, not merely writing prompts for individual outputs.</p>
+        <div class="tags"><span class="tag">workflow design</span><span class="tag">AI orchestration</span><span class="tag">quality gates</span><span class="tag">specification writing</span></div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section id="capabilities">
+  <h2>Capabilities demonstrated across the work</h2>
+  <div class="grid-3">
+    <div class="card"><h3>Evaluation</h3><p class="small">Compare model outputs, detect unsupported conclusions, identify reasoning defects, apply criteria consistently, and write concise rationales.</p></div>
+    <div class="card"><h3>Research</h3><p class="small">Decompose broad questions, separate evidence from interpretation, maintain competing models, organize sources, and synthesize findings into usable structures.</p></div>
+    <div class="card"><h3>Systems analysis</h3><p class="small">Model interactions, trace failure across layers, identify boundaries and dependencies, and revise hypotheses when observations conflict with the current explanation.</p></div>
+    <div class="card"><h3>Workflow design</h3><p class="small">Turn open-ended work into staged processes with inputs, decision points, exclusions, quality gates, and explicit completion criteria.</p></div>
+    <div class="card"><h3>AI collaboration</h3><p class="small">Use AI for rapid iteration and breadth while maintaining human ownership of framing, verification, correction, and final judgment.</p></div>
+    <div class="card"><h3>Technical communication</h3><p class="small">Translate complex material into clear explanations, specifications, decision logic, and reusable reference structures without losing important distinctions.</p></div>
+  </div>
+</section>
+
+<section id="fit">
+  <h2>Best-fit work</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Immediate fit</h3>
+      <ul><li>AI response evaluator / human rater</li><li>LLM QA and model-quality review</li><li>rubric-based annotation and audit</li><li>research verification / fact checking</li><li>AI-assisted technical or research documentation</li></ul>
+    </div>
+    <div class="card">
+      <h3>Growth path</h3>
+      <ul><li>AI QA test design and failure analysis</li><li>AI research / systems analyst</li><li>AI business-systems or workflow analyst</li><li>AI enablement / workflow orchestration</li><li>small, high-leverage AI-assisted project work</li></ul>
+    </div>
+  </div>
+  <div class="note" style="margin-top:20px">
+    <strong>Positioning</strong>
+    <p class="small" style="margin-top:8px">I am not presenting myself as a machine-learning engineer. My strongest value is at the interface between a difficult problem and an AI system: clarifying the problem, structuring the work, judging output quality, catching failures, and turning the result into a coherent deliverable.</p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Daniel Taylor · Applied AI Evaluation, Research & Systems Analysis · Portfolio prepared 2026</div></footer>
+</body>
+</html>
