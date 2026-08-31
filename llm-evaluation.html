@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Daniel Taylor — LLM Evaluation & Error Analysis case study.">
+<title>LLM Evaluation & Error Analysis — Daniel Taylor</title>
+<style>
+:root{
+  --bg:#f6f6f2; --paper:#ffffff; --ink:#171816; --muted:#5d625d; --line:#d9ddd7;
+  --accent:#243f35; --soft:#edf1ed; --code:#f2f4f1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.58}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{width:min(960px,calc(100% - 36px));margin:0 auto}
+header{padding:58px 0 40px;border-bottom:1px solid var(--line)}
+.kicker{font-size:.77rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-size:clamp(2.35rem,7vw,4.9rem);line-height:.98;letter-spacing:-.052em;margin:0;max-width:900px;font-weight:780}
+.lede{font-size:clamp(1.05rem,2.4vw,1.28rem);max-width:790px;color:var(--muted);margin:24px 0 0}
+nav{display:flex;flex-wrap:wrap;gap:16px;padding:16px 0;font-size:.92rem}
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(1.7rem,3vw,2.45rem);letter-spacing:-.035em;margin:0 0 22px}
+h3{font-size:1.18rem;margin:0 0 8px;letter-spacing:-.015em}
+p{margin:0 0 14px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card,.example{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:22px}
+.example{margin:18px 0;padding:26px}
+.small{font-size:.9rem;color:var(--muted)}
+.label{font-size:.72rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.quote{background:var(--code);border-left:3px solid var(--accent);padding:15px 17px;border-radius:0 8px 8px 0;font-size:.96rem;margin:10px 0}
+ul{margin:8px 0 0;padding-left:20px}li{margin:6px 0}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}.tag{font-size:.76rem;padding:5px 8px;border-radius:7px;background:var(--soft);border:1px solid var(--line)}
+.method{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:24px}.method div{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:15px 12px;text-align:center;font-weight:750;font-size:.84rem}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:19px}
+.script{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;white-space:pre-wrap}
+footer{padding:38px 0 56px;color:var(--muted);font-size:.9rem}
+strong{font-weight:760}
+@media(max-width:780px){.grid-2,.grid-3{grid-template-columns:1fr}.method{grid-template-columns:1fr 1fr}header{padding-top:42px}}
+@media print{body{background:#fff;font-size:10.5pt}.wrap{width:100%;max-width:none}nav{display:none}section{padding:28px 0}.card,.example,.note,.script{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">Case Study 01 · AI Evaluation</div>
+    <h1>LLM Evaluation &amp; Error Analysis</h1>
+    <p class="lede">A practice set focused on choosing the stronger model response, identifying the controlling error, and writing concise rationales that another evaluator can audit.</p>
+    <nav><a href="index.html">← Portfolio</a><a href="#method">Method</a><a href="#examples">Examples</a><a href="#taxonomy">Error taxonomy</a><a href="#script">Evaluator script</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+<section>
+  <h2>What this sample demonstrates</h2>
+  <div class="grid-2">
+    <div>
+      <p>The task was not to generate a better-sounding answer. It was to <strong>compare two candidate responses and determine which one was more reliable</strong>. The evaluation process emphasized factual correctness, logical support, uncertainty calibration, practical usefulness, and whether the explanation actually followed from the evidence.</p>
+      <p>The practice also exposed a useful distinction: recognizing that an answer is wrong can be immediate; explaining <em>why</em> it is wrong in a concise, reviewer-friendly form is a separate skill. The exercises therefore focused on making implicit judgment explicit.</p>
+    </div>
+    <div class="note">
+      <strong>Evaluator standard</strong>
+      <p class="small" style="margin-top:8px">Name the decisive issue. Explain why it changes the ranking. Avoid padding the rationale with secondary observations unless they materially affect the judgment.</p>
+    </div>
+  </div>
+</section>
+
+<section id="method">
+  <h2>Evaluation method</h2>
+  <div class="method">
+    <div>1. IDENTIFY CLAIMS</div>
+    <div>2. CHECK SUPPORT</div>
+    <div>3. FIND DECISIVE ERROR</div>
+    <div>4. COMPARE RESPONSES</div>
+    <div>5. WRITE RATIONALE</div>
+  </div>
+  <div class="grid-3" style="margin-top:20px">
+    <div class="card"><h3>Accuracy</h3><p class="small">Is the central claim true, or merely plausible-sounding?</p></div>
+    <div class="card"><h3>Inference</h3><p class="small">Does the available evidence actually support the conclusion?</p></div>
+    <div class="card"><h3>Calibration</h3><p class="small">Does the answer preserve uncertainty when multiple explanations remain possible?</p></div>
+    <div class="card"><h3>Usefulness</h3><p class="small">Is the advice merely adequate, or does it account for relevant practical risk?</p></div>
+    <div class="card"><h3>Relevance</h3><p class="small">Does the response address the controlling issue without unnecessary detours?</p></div>
+    <div class="card"><h3>Auditability</h3><p class="small">Can another evaluator understand exactly why the ranking was made?</p></div>
+  </div>
+</section>
+
+<section id="examples">
+  <h2>Representative evaluations</h2>
+  <p class="small">The two examples below preserve enough of the original practice context to present them without reconstructing missing prompts. Other exercises are summarized by error class rather than presented as invented A/B examples.</p>
+
+  <article class="example">
+    <div class="kicker">Example A · Unsupported diagnosis</div>
+    <h3>Observation does not establish cause</h3>
+    <div class="label">Evaluation</div>
+    <div class="quote">“Response B is better because a fan making noise doesn't prove that it is broken. Response A jumps from an observation to a diagnosis without ruling out other plausible causes.”</div>
+    <div class="grid-2">
+      <div>
+        <div class="label">Controlling error</div>
+        <p><strong>Unsupported inference.</strong> Response A treats one possible explanation as established fact.</p>
+      </div>
+      <div>
+        <div class="label">Why B wins</div>
+        <p>Response B preserves the distinction between <em>symptom</em> and <em>diagnosis</em>, which is the more defensible reasoning pattern.</p>
+      </div>
+    </div>
+    <div class="tags"><span class="tag">logical validity</span><span class="tag">uncertainty calibration</span><span class="tag">premature conclusion</span></div>
+  </article>
+
+  <article class="example">
+    <div class="kicker">Example B · Risk and redundancy</div>
+    <h3>Adequate in ordinary use is not the same as resilient</h3>
+    <div class="label">Evaluation</div>
+    <div class="quote">“For most people, keeping one external SSD may be enough and SSDs are reliable, but it is still a single point of failure. Best practice is to keep multiple backups.”</div>
+    <div class="grid-2">
+      <div>
+        <div class="label">Controlling issue</div>
+        <p><strong>Failure to distinguish typical adequacy from robust best practice.</strong> Reliability of one device does not eliminate the consequences of that device being the only copy.</p>
+      </div>
+      <div>
+        <div class="label">Evaluation nuance</div>
+        <p>The stronger judgment does not require claiming the weaker response is absurd. It can be mostly reasonable while still omitting a material risk.</p>
+      </div>
+    </div>
+    <div class="tags"><span class="tag">risk analysis</span><span class="tag">single point of failure</span><span class="tag">practical judgment</span></div>
+  </article>
+</section>
+
+<section id="taxonomy">
+  <h2>Error taxonomy used across the practice set</h2>
+  <div class="grid-2">
+    <div class="card"><h3>False factual claim</h3><p class="small">One response states something that is simply false while the competing response is factually correct. The ranking should center on correctness, not presentation quality.</p></div>
+    <div class="card"><h3>False conclusion</h3><p class="small">A response may begin from a true observation but derive a conclusion that does not follow. The evaluator should distinguish premise accuracy from inference quality.</p></div>
+    <div class="card"><h3>Premature certainty</h3><p class="small">The response selects one explanation before alternatives have been ruled out. Appropriate uncertainty is a quality feature, not evasiveness.</p></div>
+    <div class="card"><h3>Incomplete practical reasoning</h3><p class="small">Advice can be technically defensible yet materially weaker because it ignores redundancy, failure modes, or real-world operating conditions.</p></div>
+    <div class="card"><h3>Both answers need improvement</h3><p class="small">Pairwise evaluation does not require pretending the preferred answer is excellent. A reviewer can rank B over A while still noting that both could be clearer or more precise.</p></div>
+    <div class="card"><h3>Over-explained rationale</h3><p class="small">A correct judgment can become less useful if the decisive reason is buried. The target is enough explanation to make the decision reproducible.</p></div>
+  </div>
+</section>
+
+<section id="script">
+  <h2>Reusable evaluator script</h2>
+  <p>The practice converged on a compact structure that prevents having to reconstruct the entire reasoning chain every time:</p>
+  <div class="script">[Preferred response] is better because [decisive reason].
+[Other response] [states / assumes / concludes] [specific problem].
+The evidence only supports [more accurate or appropriately limited conclusion].</div>
+  <p class="small" style="margin-top:14px">This structure is intentionally short. It forces the evaluator to identify the controlling issue, distinguish evidence from conclusion, and produce a rationale that can be checked by another reviewer.</p>
+</section>
+
+<section>
+  <h2>Human–AI division of labor</h2>
+  <div class="grid-2">
+    <div class="card"><h3>Human responsibility</h3><ul><li>choose the stronger response</li><li>detect the factual or logical defect</li><li>decide which issue is decisive</li><li>reject weak explanations</li><li>refine the rationale until it matches the actual judgment</li></ul></div>
+    <div class="card"><h3>AI contribution</h3><ul><li>generate practice comparisons</li><li>challenge or critique rationales</li><li>model clearer evaluator phrasing</li><li>provide repeated exercises</li><li>help convert implicit reasoning into explicit review language</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>Role relevance</h2>
+  <p>This case study is directly relevant to work involving <strong>LLM response evaluation, AI QA, human rating, rubric-based review, model-output auditing, and reasoning-quality assessment</strong>. The central skill is not preference expression; it is making a defensible comparative judgment and stating the reason precisely enough that the decision can be reviewed.</p>
+  <div class="tags"><span class="tag">LLM evaluation</span><span class="tag">AI QA</span><span class="tag">human rating</span><span class="tag">error analysis</span><span class="tag">rubric reasoning</span><span class="tag">model quality</span></div>
+</section>
+</main>
+
+<footer><div class="wrap">Daniel Taylor · Applied AI Evaluation, Research &amp; Systems Analysis · Case Study 01</div></footer>
+</body>
+</html>
