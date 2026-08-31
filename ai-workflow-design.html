@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Case study: designing a gated AI production workflow for long-form research, drafting, revision, and supporting artifacts.">
+<title>AI Workflow Design — Daniel Taylor</title>
+<style>
+:root{
+  --bg:#f6f6f2; --paper:#ffffff; --ink:#171816; --muted:#5d625d; --line:#d9ddd7;
+  --accent:#243f35; --soft:#edf1ed; --code:#f2f4f1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.58}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{width:min(1020px,calc(100% - 36px));margin:0 auto}
+header{padding:64px 0 38px;border-bottom:1px solid var(--line)}
+.kicker{font-size:.77rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-size:clamp(2.35rem,6vw,4.6rem);line-height:.98;letter-spacing:-.05em;margin:0;max-width:930px}
+.lede{font-size:clamp(1.05rem,2.2vw,1.28rem);max-width:860px;color:var(--muted);margin:24px 0 0}
+nav{display:flex;flex-wrap:wrap;gap:16px;padding:16px 0;font-size:.92rem}
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(1.65rem,3vw,2.35rem);letter-spacing:-.035em;margin:0 0 20px}
+h3{font-size:1.12rem;margin:0 0 8px;letter-spacing:-.015em}
+p{margin:0 0 14px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px}
+.small{font-size:.9rem;color:var(--muted)}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:19px}
+.label{font-size:.72rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.tag{font-size:.76rem;padding:5px 8px;border-radius:7px;background:var(--soft);border:1px solid var(--line)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}
+.flow span{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.82rem;font-weight:700}
+.flow b{color:var(--muted)}
+.phase-list{display:grid;gap:14px;margin-top:18px}
+.phase{display:grid;grid-template-columns:120px 1fr 230px;gap:16px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:19px}
+.phase-num{font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.gate{font-size:.84rem;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:12px}
+.gate strong{display:block;margin-bottom:4px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:13px 14px;border-bottom:1px solid var(--line)}
+th{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.control{display:grid;grid-template-columns:155px 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.control > div{background:var(--paper);padding:14px}
+.control .head{background:var(--soft);font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+blockquote{margin:18px 0;padding:15px 18px;border-left:3px solid var(--accent);background:var(--soft);color:#313631}
+ul{margin:8px 0 0;padding-left:20px}
+li{margin:6px 0}
+footer{padding:38px 0 56px;color:var(--muted);font-size:.9rem}
+strong{font-weight:760}
+@media(max-width:860px){
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .phase{grid-template-columns:1fr;gap:8px}
+  .control{grid-template-columns:1fr}
+  header{padding-top:42px}
+}
+@media print{
+  body{background:#fff;font-size:10.5pt}.wrap{width:100%;max-width:none}
+  nav{display:none}section{padding:27px 0}.card,.note,.phase{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">Case Study 04 · AI Workflow / Process Design</div>
+    <h1>Designing a Gated AI Production System Instead of “Prompting a Book”</h1>
+    <p class="lede">A long-form AI workflow built around stage gates, canonical inputs, scope controls, revision checks, and human approval points. The objective was to make AI useful across a large project without allowing speed of generation to outrun structural coherence.</p>
+    <nav>
+      <a href="index.html">← Portfolio</a>
+      <a href="#problem">Problem</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#controls">Controls</a>
+      <a href="#artifacts">Artifact pipeline</a>
+      <a href="#transfer">Transferable method</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<section id="problem">
+  <h2>The problem</h2>
+  <div class="grid-2">
+    <div>
+      <p>Long-form AI projects create a specific failure mode: <strong>generation is cheap, so the system can produce large amounts of polished material before the underlying architecture is stable.</strong></p>
+      <p>That creates downstream problems that are expensive to repair:</p>
+      <ul>
+        <li>chapters duplicate or contradict one another</li>
+        <li>later ideas leak backward into sections that are supposed to establish foundations</li>
+        <li>tone and terminology drift across sessions</li>
+        <li>interesting tangents gradually redefine scope</li>
+        <li>AI reconstructs prior decisions imperfectly from memory</li>
+        <li>supporting artifacts are generated before their conceptual purpose is clear</li>
+      </ul>
+    </div>
+    <div class="note">
+      <strong>Design response</strong>
+      <p style="margin-top:8px">Treat the project as a production system with controlled state transitions. AI can expand, draft, revise, and render—but only after the relevant upstream specification has been approved.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Core operating principle</h2>
+  <blockquote><strong>Do not use AI autonomy where unresolved human decisions still determine the shape of the work.</strong> Resolve architecture first; delegate production after the decision boundary is stable.</blockquote>
+  <div class="flow">
+    <span>Specify</span><b>→</b>
+    <span>Approve</span><b>→</b>
+    <span>Expand</span><b>→</b>
+    <span>Generate</span><b>→</b>
+    <span>Evaluate</span><b>→</b>
+    <span>Advance</span>
+  </div>
+</section>
+
+<section id="workflow">
+  <h2>The six-phase production workflow</h2>
+  <div class="phase-list">
+
+    <div class="phase">
+      <div class="phase-num">Phase 01</div>
+      <div>
+        <h3>Canonical structure</h3>
+        <p>Lock project identity, thesis, major sections, sequence, and overall logic before detailed generation begins.</p>
+      </div>
+      <div class="gate"><strong>Gate</strong>Can the project be described coherently at the whole-system level?</div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-num">Phase 02</div>
+      <div>
+        <h3>Section / chapter skeletons</h3>
+        <p>Define each unit's purpose, key questions, core claims, exclusions, required examples, and tone constraints.</p>
+      </div>
+      <div class="gate"><strong>Gate</strong>No prose drafting until the skeleton is approved.</div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-num">Phase 03</div>
+      <div>
+        <h3>Core-ideas expansion</h3>
+        <p>Develop the skeleton into detailed internal architecture: arguments, definitions, contrasts, examples, transitions, research anchors, and drift controls.</p>
+      </div>
+      <div class="gate"><strong>Gate</strong>Is the unit detailed enough that drafting no longer requires inventing its structure?</div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-num">Phase 04</div>
+      <div>
+        <h3>Full drafting from canonical inputs</h3>
+        <p>Draft one complete unit at a time using the approved skeleton and bullet architecture as structural source files.</p>
+      </div>
+      <div class="gate"><strong>Gate</strong>Do not override uploaded structure or reconstruct it from conversational memory.</div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-num">Phase 05</div>
+      <div>
+        <h3>Revision and alignment</h3>
+        <p>Review the generated material against explicit failure categories rather than relying on a generic “make it better” revision prompt.</p>
+      </div>
+      <div class="gate"><strong>Checks</strong>Drift, redundancy, tone inconsistency, overstatement, historical sloppiness, accidental reductionism, conceptual bleed.</div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-num">Phase 06</div>
+      <div>
+        <h3>Supporting artifacts</h3>
+        <p>Only after the conceptual structure is stable, generate appendices, diagrams, quick-reference tools, tables, case studies, and other derivative assets.</p>
+      </div>
+      <div class="gate"><strong>Gate</strong>Supporting artifacts inherit the approved terminology, structural logic, and purpose of the core work.</div>
+    </div>
+
+  </div>
+</section>
+
+<section id="controls">
+  <h2>Control mechanisms</h2>
+  <div class="control">
+    <div class="head">Control</div><div class="head">What it prevents</div>
+
+    <div><strong>Stage gates</strong></div>
+    <div>Prevents AI from solving downstream tasks before upstream human decisions are settled.</div>
+
+    <div><strong>Canonical files</strong></div>
+    <div>Prevents conversational-memory drift. Drafting is grounded in the actual approved skeleton and architecture files.</div>
+
+    <div><strong>One unit at a time</strong></div>
+    <div>Limits blast radius. Each chapter, diagram, or artifact remains independently inspectable before the workflow advances.</div>
+
+    <div><strong>Explicit exclusions</strong></div>
+    <div>Prevents scope expansion caused by plausible but misplaced material.</div>
+
+    <div><strong>Output contracts</strong></div>
+    <div>Controls what the model should return: prose only, specification only, one artifact only, no extra commentary, or another defined surface.</div>
+
+    <div><strong>Revision taxonomy</strong></div>
+    <div>Turns quality review into targeted evaluation instead of vague polishing.</div>
+
+    <div><strong>Human approval</strong></div>
+    <div>Keeps irreversible or structurally consequential transitions under deliberate control.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Canonical-input discipline</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Common failure mode</h3>
+      <p class="small">A long-running conversation accumulates context. The model is then asked to continue “from what we already decided.” Small reconstruction errors compound over many generated sections.</p>
+    </div>
+    <div class="card">
+      <h3>Workflow response</h3>
+      <p>The drafting stage required the actual structural files for each unit:</p>
+      <ul>
+        <li>chapter name</li>
+        <li>approved skeleton</li>
+        <li>approved bullet architecture</li>
+      </ul>
+      <p class="small" style="margin-top:10px">The rule was explicit: use those files as structural source material; do not invent replacement structure and do not draft from memory.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Quality review as evaluation</h2>
+  <p>Revision was treated as a separate evaluation stage with named failure classes. This is important because an AI can improve sentence-level style while making the larger system worse.</p>
+  <div class="grid-3">
+    <div class="card"><h3>Drift</h3><p class="small">Did the output move away from the approved purpose or thesis?</p></div>
+    <div class="card"><h3>Redundancy</h3><p class="small">Did separate units begin doing the same conceptual work?</p></div>
+    <div class="card"><h3>Tone inconsistency</h3><p class="small">Did the voice or level of explanation change across the project?</p></div>
+    <div class="card"><h3>Overstatement</h3><p class="small">Did generated prose become more certain than the evidence or approved model allows?</p></div>
+    <div class="card"><h3>Conceptual bleed</h3><p class="small">Did material cross boundaries and appear before or outside its intended location?</p></div>
+    <div class="card"><h3>Integrity failures</h3><p class="small">Did simplification, synthesis, or stylistic fluency distort an important distinction?</p></div>
+  </div>
+</section>
+
+<section id="artifacts">
+  <h2>Extending the same logic to artifact generation</h2>
+  <p>The workflow was later applied to diagrams and supporting visuals. Instead of jumping directly from idea to image, generation was split into separate states:</p>
+  <div class="flow">
+    <span>Name artifact</span><b>→</b>
+    <span>Write structural specification</span><b>→</b>
+    <span>Human review</span><b>→</b>
+    <span>Generate artifact</span>
+  </div>
+  <div class="grid-2" style="margin-top:20px">
+    <div class="card">
+      <h3>Specification contains</h3>
+      <ul>
+        <li>purpose and conceptual role</li>
+        <li>layout / composition</li>
+        <li>major zones and node contents</li>
+        <li>relationships and flow direction</li>
+        <li>visual hierarchy</li>
+        <li>what must be obvious at first glance</li>
+        <li>what must be avoided</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Why separate specification from generation?</h3>
+      <p>Image or artifact generation creates a high-cost branch in the workflow: once visual details are rendered, it becomes tempting to edit the artifact instead of questioning its structure. Reviewing the specification first keeps structural correction cheap.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Human–AI division of labor</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Human responsibility</h3>
+      <ul>
+        <li>define project purpose and success</li>
+        <li>approve architecture and boundaries</li>
+        <li>decide which distinctions are non-negotiable</li>
+        <li>judge whether a stage is ready to advance</li>
+        <li>evaluate whether outputs remain faithful to intent</li>
+        <li>change the workflow when recurring failure patterns appear</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>AI contribution</h3>
+      <ul>
+        <li>expand approved structures rapidly</li>
+        <li>generate candidate arguments, examples, and transitions</li>
+        <li>draft from canonical inputs</li>
+        <li>perform structured revision passes</li>
+        <li>translate core material into derivative formats</li>
+        <li>maintain production throughput across many artifacts</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="transfer">
+  <h2>The transferable method</h2>
+  <p>The original project was long-form research and publishing, but the process generalizes to any AI-assisted workflow in which output quality depends on preserving state and preventing premature execution.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Business / technical analogue</th><th>Equivalent workflow control</th></tr></thead>
+      <tbody>
+        <tr><td>Product requirements → implementation</td><td>Do not generate/build before acceptance criteria and boundaries are stable.</td></tr>
+        <tr><td>Research brief → final report</td><td>Lock questions, evidence classes, and claim boundaries before synthesis.</td></tr>
+        <tr><td>Knowledge-base migration</td><td>Treat approved source documents as canonical inputs, not conversational recollection.</td></tr>
+        <tr><td>AI content pipeline</td><td>Separate architecture, generation, QA, and derivative-format stages.</td></tr>
+        <tr><td>Agentic workflow</td><td>Assign explicit approval points where downstream action depends on unresolved judgment.</td></tr>
+        <tr><td>AI QA</td><td>Use named failure categories and completion criteria instead of generic quality impressions.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tags">
+    <span class="tag">AI orchestration</span>
+    <span class="tag">workflow design</span>
+    <span class="tag">quality gates</span>
+    <span class="tag">specification writing</span>
+    <span class="tag">canonical inputs</span>
+    <span class="tag">human-in-the-loop</span>
+    <span class="tag">process QA</span>
+  </div>
+</section>
+
+<section>
+  <h2>Result</h2>
+  <div class="note">
+    <p>The system converted an open-ended, multi-stage intellectual project into a sequence of bounded AI tasks with explicit inputs, outputs, review criteria, and human decision points. The key capability demonstrated is not “writing good prompts.” It is <strong>designing the process through which AI is allowed to contribute.</strong></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Daniel Taylor · Applied AI Evaluation, Research &amp; Systems Analysis · Case Study 04</div>
+</footer>
+</body>
+</html>
