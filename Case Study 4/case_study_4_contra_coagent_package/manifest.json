@@ -1,0 +1,14 @@
+{
+  "case_study": 4,
+  "title": "Gated AI Workflow Design for Long-Form Research",
+  "featured_media": "images/01_cover_ai_workflow_design.png",
+  "supporting_media": [
+    "images/02_six_phase_workflow.png",
+    "images/03_control_mechanisms.png",
+    "images/04_human_ai_workflow.png"
+  ],
+  "public_url": "https://dltaylor81.github.io/AI-work/ai-workflow-design.html",
+  "repository": "https://github.com/dltaylor81/AI-work",
+  "classification": "spec project / self-directed independent work sample",
+  "publish": "save as draft; wait for approval"
+}

@@ -1,0 +1,17 @@
+CONTRA — CASE STUDY 3 PROOF-OF-OUTPUT INSERT
+===========================================
+
+Suggested heading:
+The research architecture produced a substantial book project
+
+Suggested copy:
+The research architecture shown in this case study became the working structure for a substantial long-form project: "Sigils and Cybernetics: Symbol, Feedback, and the Engineering of Human Change." The complete manuscript is being withheld for later independent publication, but I created a selected portfolio preview showing the governing thesis, complete chapter architecture, research controls, human/AI division of labor, and representative finished-form writing.
+
+Public preview URL after GitHub publication:
+https://dltaylor81.github.io/AI-work/sigils-cybernetics-preview.html
+
+Suggested media:
+sigils-cybernetics-preview-cover.png
+
+Classification:
+Self-directed / independent book project. Full manuscript private and not yet commercially published.

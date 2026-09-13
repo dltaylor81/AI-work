@@ -1,0 +1,145 @@
+CASE STUDY 3 — CONTRA CO-AGENT PUBLISHING INPUT
+================================================
+
+TITLE
+-----
+Research Architecture: Making a Complex Field Legible
+
+
+PROJECT STORY
+-------------
+This case study documents a self-directed, AI-assisted research-architecture project designed to make a difficult interdisciplinary subject understandable without flattening its important distinctions.
+
+Problem:
+The underlying research combined cybernetics, symbolic practice, historical comparison, systems concepts, and human behavior. The difficulty was not simply finding information. The real problem was preserving conceptual integrity while translating a large, potentially confusing field for an intelligent non-specialist.
+
+Several failure modes had to be controlled:
+- turning cybernetics into vague “systems thinking”
+- burying the reader in technical or historical detail
+- allowing adjacent concepts to blur together
+- forcing unlike traditions into false equivalence
+- letting interesting tangents create scope drift
+- collecting sources without a clear role for each source
+- generating polished prose before the conceptual structure was stable
+
+Approach:
+Instead of beginning with prose, I designed the research architecture first.
+
+The structure included:
+1. Reader outcome — define what the reader must understand.
+2. Central questions — turn the broad subject into answerable problems.
+3. Concept inventory — identify terms that must remain stable.
+4. Required distinctions — explicitly separate concepts that could otherwise blur together.
+5. Exclusions — define what belongs elsewhere so the work does not drift.
+6. Research anchors — identify source families and key references that can stabilize specific claims.
+7. Transitions — define what each section must establish before the next section becomes logically available.
+8. Success criteria — evaluate the structure before full drafting begins.
+
+A major part of the method was preserving asymmetric evidence. Scientific and engineering literature, historical scholarship, primary texts, practice traditions, and interpretive sources do not provide the same kinds of evidence. The research structure therefore tracked what kind of claim each source could legitimately support rather than treating every source as interchangeable.
+
+Human + AI workflow:
+My responsibility was to choose the actual research problem, define the important distinctions, control scope, reject false equivalence, judge source relevance, and decide whether the structure remained faithful to the subject.
+
+AI was used to expand candidate questions, organize concept inventories, compare structures, generate alternate framings and examples, identify missing transitions or gaps, and help transform the approved architecture into later drafting layers.
+
+Deliverables:
+- a structured research architecture
+- reader-outcome and central-question framework
+- concept inventory
+- distinction and scope controls
+- research-anchor plan
+- transition logic
+- chapter / section success criteria
+- a reusable research method for later drafting
+- a published case-study page
+- four 4:3 supporting graphics for the Contra presentation
+
+Result:
+The immediate result was a stable research structure from which later writing and supporting materials could be produced without repeatedly rebuilding the conceptual model from scratch.
+
+The broader result was a reusable method for AI-assisted research: design the intellectual control system first, then use AI for expansion and production. The same method transfers to technical documentation, knowledge-base design, policy analysis, literature review, competitive research, and other work where a large domain must become a reliable communication or decision structure.
+
+
+COVER IMAGE
+-----------
+Upload this file as the featured cover image:
+
+01_cover_research_architecture.png
+
+Supporting case-study images, in this order:
+
+1. 02_problem_approach_outputs_result.png
+2. 03_research_framework_and_impact.png
+3. 04_complexity_to_clarity.png
+
+Recommended image use:
+- Cover: primary featured media
+- Image 2: use beside or after the Problem / Approach portion
+- Image 3: use with the Result / Transferable Method portion
+- Image 4: use as the closing visual for complexity → clarity / reusable framework
+
+
+YOUR ROLES
+----------
+1. Research Analyst
+2. Information Architect
+3. Technical Writer
+
+
+TOOLS USED
+----------
+1. ChatGPT
+2. GitHub
+3. Markdown
+4. HTML
+
+If Contra does not offer an exact tool tag, omit it rather than substituting a tool I did not use.
+
+
+OPTIONAL DETAILS
+----------------
+Client / Organization:
+Self-directed independent project
+
+Public URL:
+https://dltaylor81.github.io/AI-work/research-architecture.html
+
+GitHub repository:
+https://github.com/dltaylor81/AI-work
+
+Direct GitHub case-study file:
+https://github.com/dltaylor81/AI-work/blob/main/research-architecture.html
+
+Date:
+August 2026
+
+Collaborators:
+None. ChatGPT was used as an AI tool within the research and structuring workflow.
+
+Industry:
+Artificial Intelligence / Research / Knowledge Management
+
+
+PROJECT CLASSIFICATION
+----------------------
+Spec project / self-directed independent work sample based on a real research-architecture project.
+
+This is NOT paid client work and should not be presented as client work.
+
+It is not a fictional concept project. The underlying research architecture, workflow, and published artifacts were created and used in a real self-directed long-form research project.
+
+
+PUBLISHING INSTRUCTION
+----------------------
+Create the Contra case study using the information above and the supplied image set.
+
+Use:
+- 01_cover_research_architecture.png as featured media
+- the other three graphics as supporting media in the listed order
+- the public GitHub Pages case-study URL as the external project link
+
+Preserve the emphasis on research architecture, information structure, scope control, source discipline, and human judgment. Do not rewrite the project as generic “AI research,” and do not imply that AI independently performed or verified the research.
+
+SAVE AS A DRAFT FIRST.
+
+Do not publish automatically. Prepare the preview and wait for my approval before publishing.

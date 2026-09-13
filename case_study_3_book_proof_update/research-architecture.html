@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Case study: AI-assisted research architecture for making a difficult technical and historical field legible without flattening important distinctions.">
+<title>Research Architecture — Daniel Taylor</title>
+<style>
+:root{
+  --bg:#f6f6f2; --paper:#ffffff; --ink:#171816; --muted:#5d625d; --line:#d9ddd7;
+  --accent:#243f35; --soft:#edf1ed; --code:#f2f4f1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.58}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{width:min(1000px,calc(100% - 36px));margin:0 auto}
+header{padding:64px 0 38px;border-bottom:1px solid var(--line)}
+.kicker{font-size:.77rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-size:clamp(2.35rem,6vw,4.6rem);line-height:.98;letter-spacing:-.05em;margin:0;max-width:920px}
+.lede{font-size:clamp(1.05rem,2.2vw,1.28rem);max-width:850px;color:var(--muted);margin:24px 0 0}
+nav{display:flex;flex-wrap:wrap;gap:16px;padding:16px 0;font-size:.92rem}
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(1.65rem,3vw,2.35rem);letter-spacing:-.035em;margin:0 0 20px}
+h3{font-size:1.12rem;margin:0 0 8px;letter-spacing:-.015em}
+p{margin:0 0 14px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px}
+.small{font-size:.9rem;color:var(--muted)}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:19px}
+.label{font-size:.72rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.tag{font-size:.76rem;padding:5px 8px;border-radius:7px;background:var(--soft);border:1px solid var(--line)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}
+.flow span{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.83rem;font-weight:700}
+.flow b{color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:13px 14px;border-bottom:1px solid var(--line)}
+th{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.matrix{display:grid;grid-template-columns:170px 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.matrix > div{background:var(--paper);padding:14px}
+.matrix .mhead{background:var(--soft);font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+ul{margin:8px 0 0;padding-left:20px}
+li{margin:6px 0}
+blockquote{margin:18px 0;padding:15px 18px;border-left:3px solid var(--accent);background:var(--soft);color:#313631}
+footer{padding:38px 0 56px;color:var(--muted);font-size:.9rem}
+strong{font-weight:760}
+@media(max-width:780px){
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .matrix{grid-template-columns:1fr}
+  header{padding-top:42px}
+}
+@media print{
+  body{background:#fff;font-size:10.5pt}.wrap{width:100%;max-width:none}
+  nav{display:none}section{padding:27px 0}.card,.note{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">Case Study 03 · Research Architecture</div>
+    <h1>Making a Complex Field Legible Without Flattening It</h1>
+    <p class="lede">An AI-assisted research and information-architecture case showing how a difficult interdisciplinary subject was decomposed into stable concepts, explicit boundaries, research anchors, and drafting controls before prose generation began.</p>
+    <nav>
+      <a href="index.html">← Portfolio</a>
+      <a href="#challenge">Challenge</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#controls">Quality controls</a>
+      <a href="#transfer">Transferable method</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<section id="challenge">
+  <h2>The challenge</h2>
+  <div class="grid-2">
+    <div>
+      <p>The working subject combined <strong>cybernetics, symbolic practice, historical comparison, systems concepts, and human behavior</strong>. Each domain carries its own vocabulary and assumptions, creating several predictable research failures:</p>
+      <ul>
+        <li>turning cybernetics into vague “everything is a system” language</li>
+        <li>burying a non-specialist reader in technical or historical detail</li>
+        <li>forcing unlike traditions into false equivalence</li>
+        <li>letting adjacent concepts bleed into the wrong section</li>
+        <li>using references as decoration rather than as support for specific claims</li>
+      </ul>
+    </div>
+    <div class="note">
+      <strong>Research objective</strong>
+      <p style="margin-top:8px">Preserve the real structure of the subject while translating it for an intelligent non-specialist. The output should be accessible without becoming simplistic, rigorous without becoming performatively academic, and comparative without collapsing important differences.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>The core design decision</h2>
+  <p>Instead of beginning with prose and asking AI to “explain the topic,” the work began by designing the <strong>research architecture that the eventual prose would have to obey</strong>.</p>
+  <div class="flow">
+    <span>Reader outcome</span><b>→</b>
+    <span>Central questions</span><b>→</b>
+    <span>Required concepts</span><b>→</b>
+    <span>Distinctions</span><b>→</b>
+    <span>Exclusions</span><b>→</b>
+    <span>Research anchors</span><b>→</b>
+    <span>Success criteria</span>
+  </div>
+  <p class="small">This changes AI from a prose generator into a component inside a controlled research process.</p>
+</section>
+
+<section id="architecture">
+  <h2>Research architecture</h2>
+  <div class="matrix">
+    <div class="mhead">Layer</div><div class="mhead">Function</div>
+
+    <div><strong>Reader outcome</strong></div>
+    <div>Define what the reader must understand before deciding what information belongs in the work.</div>
+
+    <div><strong>Central questions</strong></div>
+    <div>Turn a large subject into answerable problems: What is feedback? What is regulation? How does control differ from domination? What changes when the observer is part of the system?</div>
+
+    <div><strong>Concept inventory</strong></div>
+    <div>Identify terms that must remain stable across the work: feedback, regulation, error, adaptation, boundary, variety, signal, noise, observer participation.</div>
+
+    <div><strong>Required distinctions</strong></div>
+    <div>Create conceptual guardrails such as feedback vs. one-way command, homeostasis vs. adaptation, analogy vs. lineage, comparison vs. equivalence.</div>
+
+    <div><strong>Exclusions</strong></div>
+    <div>Specify what belongs elsewhere so an interesting tangent does not silently become scope drift.</div>
+
+    <div><strong>Research anchors</strong></div>
+    <div>Identify source families and key figures that can stabilize particular claims without making the output encyclopedic.</div>
+
+    <div><strong>Transitions</strong></div>
+    <div>Define what each section must establish before the next section becomes logically available.</div>
+
+    <div><strong>Success criteria</strong></div>
+    <div>Evaluate the structure before drafting: Are distinctions stable? Is the field recognizable to specialists? Can a non-specialist follow it? Has the comparison avoided false equivalence?</div>
+  </div>
+</section>
+
+<section>
+  <h2>Example: turning “cybernetics” into a usable conceptual map</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Weak research framing</h3>
+      <p class="small">“Explain cybernetics and how it applies to people.”</p>
+      <p>This invites generic systems language, selective fact accumulation, and conceptual drift because the model has no stable target beyond producing plausible prose.</p>
+    </div>
+    <div class="card">
+      <h3>Structured framing</h3>
+      <ul>
+        <li>define cybernetics accurately for a non-specialist</li>
+        <li>establish feedback as central</li>
+        <li>separate regulation from brute-force control</li>
+        <li>treat error as informative discrepancy</li>
+        <li>differentiate homeostasis from adaptation</li>
+        <li>introduce variety, boundaries, and observer participation</li>
+        <li>exclude generic systems-talk drift</li>
+      </ul>
+    </div>
+  </div>
+  <blockquote>The target was not “a good explanation” in the abstract. The target was a working conceptual instrument: accurate enough to preserve the field, simple enough to use, and bounded enough not to absorb every adjacent idea.</blockquote>
+</section>
+
+<section id="controls">
+  <h2>Quality controls</h2>
+  <div class="grid-3">
+    <div class="card">
+      <h3>Distinction control</h3>
+      <p class="small">Explicit contrast pairs prevent related ideas from becoming synonyms merely because ordinary language treats them loosely.</p>
+    </div>
+    <div class="card">
+      <h3>Scope control</h3>
+      <p class="small">Exclusion lists make “not here” a deliberate architectural decision rather than an accidental omission.</p>
+    </div>
+    <div class="card">
+      <h3>Source control</h3>
+      <p class="small">Research anchors are chosen to sharpen claims. Sources are not collected merely to increase apparent authority.</p>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top:20px">
+    <div class="card">
+      <h3>False-equivalence control</h3>
+      <p>Historical and conceptual comparison was allowed only after difference was made explicit. The architecture maintained distinctions such as:</p>
+      <ul>
+        <li>historical precursor vs. direct lineage</li>
+        <li>analogy vs. descent</li>
+        <li>shared concern vs. identical method</li>
+        <li>fruitful comparison vs. equivalence</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Complexity control</h3>
+      <p>Research depth was constrained by the function of the document. A useful reference point was:</p>
+      <ul>
+        <li>accurate, not encyclopedic</li>
+        <li>selective with names and dates</li>
+        <li>plain in exposition</li>
+        <li>technical only where technical detail clarifies the concept</li>
+        <li>readable without sacrificing disciplinary integrity</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Handling asymmetric evidence</h2>
+  <p>One of the harder research-design problems was that the compared traditions do not produce the same kinds of sources. Scientific and engineering literature, historical scholarship, primary occult texts, practice traditions, and interpretive sources cannot be treated as if they offer identical forms of evidence.</p>
+  <div class="note">
+    <strong>Architecture rule:</strong>
+    <p style="margin-top:8px">Preserve asymmetry where it exists. Source traditions do not need to be made commensurate at every level merely because they appear in the same analysis.</p>
+  </div>
+  <p style="margin-top:18px">This is transferable to research involving policy, emerging technology, qualitative reports, scientific literature, user testimony, archival sources, or competing institutional perspectives: <strong>first identify what kind of claim a source can actually support.</strong></p>
+</section>
+
+<section>
+  <h2>Human–AI division of labor</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Human responsibility</h3>
+      <ul>
+        <li>choose the actual problem worth investigating</li>
+        <li>identify where explanations become conceptually wrong or reductive</li>
+        <li>decide which distinctions must be protected</li>
+        <li>reject false equivalence and scope drift</li>
+        <li>judge whether the final structure remains faithful to the intended subject</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>AI contribution</h3>
+      <ul>
+        <li>expand candidate questions and concept inventories</li>
+        <li>organize large bodies of material into comparable structures</li>
+        <li>generate alternate framings and examples</li>
+        <li>help identify missing transitions or conceptual gaps</li>
+        <li>transform the approved architecture into subsequent drafting layers</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="transfer">
+  <h2>The transferable method</h2>
+  <p>The subject matter is unusual; the underlying work pattern is not. This architecture maps directly onto technical documentation, policy research, knowledge-base design, competitive analysis, literature review, AI-assisted report production, and other tasks where a large domain must become a reliable decision or communication structure.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Research problem</th><th>Control mechanism</th></tr></thead>
+      <tbody>
+        <tr><td>Topic is too broad</td><td>Define reader/user outcome and central questions.</td></tr>
+        <tr><td>Terms blur together</td><td>Lock required distinctions before drafting.</td></tr>
+        <tr><td>AI wanders into adjacent topics</td><td>Use explicit exclusions and section boundaries.</td></tr>
+        <tr><td>Research becomes a fact dump</td><td>Assign sources to claims and functions, not prestige.</td></tr>
+        <tr><td>Different evidence types get flattened</td><td>Preserve epistemic and historical asymmetry.</td></tr>
+        <tr><td>Output sounds polished but is structurally wrong</td><td>Evaluate against success criteria defined before prose generation.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tags">
+    <span class="tag">research synthesis</span>
+    <span class="tag">information architecture</span>
+    <span class="tag">technical communication</span>
+    <span class="tag">scope control</span>
+    <span class="tag">concept modeling</span>
+    <span class="tag">AI-assisted research</span>
+    <span class="tag">epistemic discipline</span>
+  </div>
+</section>
+
+<section>
+  <h2>Result</h2>
+  <div class="note">
+    <p>The immediate output was a stable research structure from which later chapters, diagrams, and supporting materials could be generated without repeatedly rebuilding the conceptual model from scratch. More importantly, the process established a reusable pattern: <strong>design the intellectual control system first; use AI for expansion and production second.</strong></p>
+  </div>
+</section>
+
+<section id="book-proof">
+  <h2>Proof of outcome: the research architecture produced a book</h2>
+  <div class="grid-2">
+    <div>
+      <p>The architecture shown in this case study was not only an organizational exercise. It became the working structure for a substantial long-form project: <strong><em>Sigils and Cybernetics: Symbol, Feedback, and the Engineering of Human Change</em></strong>.</p>
+      <p>The complete manuscript is being withheld for later independent publication, but a selected portfolio preview is available to show the chapter architecture, governing thesis, research discipline, writing style, and the kind of finished material the process produced.</p>
+    </div>
+    <div class="note">
+      <strong>Selected public preview</strong>
+      <p style="margin-top:8px">The preview demonstrates the actual downstream artifact while protecting the unreleased manuscript.</p>
+      <p style="margin-top:14px"><a href="sigils-cybernetics-preview.html"><strong>View <em>Sigils and Cybernetics</em> portfolio preview →</strong></a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Daniel Taylor · Applied AI Evaluation, Research &amp; Systems Analysis · Case Study 03</div>
+</footer>
+</body>
+</html>
