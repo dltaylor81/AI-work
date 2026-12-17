@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Daniel Taylor — Applied AI Evaluation, Research, Systems Analysis, and Workflow Design portfolio.">
-<title>Daniel Taylor — Applied AI Work Samples</title>
+<meta name="description" content="Daniel Lee Taylor — Independent Technology &amp; Operations Consultant. Technology solutions, operations, research and human-directed AI.">
+<title>Daniel Lee Taylor — Technology &amp; Operations Consulting</title>
 <style>
 :root{
   --bg:#f6f6f2; --paper:#ffffff; --ink:#171816; --muted:#5d625d; --line:#d9ddd7;
@@ -14,17 +14,19 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.58}
 a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible{outline:3px solid #a84f1b;outline-offset:4px;border-radius:2px}
 .wrap{width:min(1080px,calc(100% - 36px));margin:0 auto}
 header{padding:72px 0 44px;border-bottom:1px solid var(--line)}
 .kicker{font-size:.77rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
 h1{font-size:clamp(2.45rem,7vw,5.3rem);line-height:.96;letter-spacing:-.055em;margin:0;max-width:920px;font-weight:780}
+.headline{font-size:clamp(1.35rem,2.8vw,2rem);line-height:1.2;letter-spacing:-.025em;font-weight:720;margin:22px 0 0;color:var(--accent)}
 .lede{font-size:clamp(1.08rem,2.4vw,1.35rem);max-width:800px;color:var(--muted);margin:26px 0 0}
 .roleline{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px}
 .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:.84rem;background:var(--paper)}
 nav{display:flex;flex-wrap:wrap;gap:16px;padding:16px 0;font-size:.92rem}
 section{padding:54px 0;border-bottom:1px solid var(--line)}
 h2{font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.035em;margin:0 0 22px}
-h3{font-size:1.15rem;margin:0 0 8px;letter-spacing:-.015em}
+h3,h4{font-size:1.15rem;margin:0 0 8px;letter-spacing:-.015em}
 p{margin:0 0 14px}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -33,6 +35,7 @@ p{margin:0 0 14px}
 .small{font-size:.9rem;color:var(--muted)}
 .method{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:24px}
 .method div{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:15px 12px;text-align:center;font-weight:750;font-size:.88rem}
+.capability-heading{font-size:1.35rem;letter-spacing:-.02em;margin:38px 0 8px}
 .case{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:28px;margin:18px 0}
 .case-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;margin-bottom:18px}
 .case-num{font-size:.77rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
@@ -60,13 +63,14 @@ strong{font-weight:760}
 <body>
 <header>
   <div class="wrap">
-    <div class="kicker">Applied AI Work Samples</div>
-    <h1>Daniel Taylor</h1>
-    <p class="lede">I use AI as part of a disciplined problem-solving workflow: frame ambiguous problems, compare and evaluate outputs, structure research, test hypotheses, identify failure modes, and convert the result into something usable.</p>
+    <div class="kicker">Independent Technology &amp; Operations Consultant</div>
+    <h1>Daniel Lee Taylor</h1>
+    <p class="headline">Practical technology. Reliable processes. Human-directed AI.</p>
+    <p class="lede">I bring more than 20 years of operations and management experience to independent technology development, process improvement and technical research. I help turn complex problems into practical solutions and reliable processes people can maintain.</p>
     <div class="roleline">
-      <span class="pill">AI Evaluation</span><span class="pill">AI QA / Model Quality</span><span class="pill">Research & Synthesis</span><span class="pill">Systems Analysis</span><span class="pill">AI Workflow Design</span>
+      <span class="pill">AI Consulting</span><span class="pill">Process Improvement</span><span class="pill">Technology Solutions</span><span class="pill">Research &amp; Strategy</span>
     </div>
-    <nav><a href="#approach">Approach</a><a href="#samples">Work samples</a><a href="#capabilities">Capabilities</a><a href="#fit">Role fit</a></nav>
+    <nav aria-label="Portfolio sections"><a href="#approach">Approach</a><a href="#samples">Selected work</a><a href="#capabilities">Capabilities</a><a href="#fit">Work together</a></nav>
   </div>
 </header>
 
@@ -89,10 +93,75 @@ strong{font-weight:760}
 </section>
 
 <section id="samples">
-  <h2>Selected work samples</h2>
-
+  <h2>Selected work</h2>
+  <p class="small">Independent project work and practical case studies, organized by capability.</p>
+  <h3 class="capability-heading">Software &amp; Technology Solutions</h3>
   <article class="case">
-    <div class="case-head"><div><div class="case-num">Case 01</div><h3>LLM Response Evaluation & Reasoning Quality</h3></div><span class="status">Evaluation practice set</span></div>
+    <div class="case-head"><div><div class="case-num">Case 05</div><h4>Building a Maintainable Educational Publishing Platform</h4></div><span class="status">Operational platform</span></div>
+    <div class="case-grid">
+      <div>
+        <div class="label">Project</div>
+        <p>ViridianMint Publishing is an independent educational platform for courses, articles, digital publications, instructional media and personal instruction.</p>
+        <div class="label">Approach</div>
+        <p>I established product direction and information architecture, then coordinated a move to independently managed static hosting with maintainability, accessibility and recovery in mind.</p>
+        <div class="tags"><span class="tag">static web</span><span class="tag">information architecture</span><span class="tag">release verification</span></div>
+        <a class="case-link" href="viridianmint-publishing.html">Read full case study →</a>
+      </div>
+      <div>
+        <div class="label">Release evidence</div>
+        <p>The accepted December 16, 2026 release covered 232 public files and 72 canonical HTML routes. Each public response was checked against the accepted artifact by size and SHA-256 identity.</p>
+        <p class="small">Release-specific results, not a current site inventory or a measure of traffic or revenue.</p>
+      </div>
+    </div>
+  </article>
+  <h3 class="capability-heading">Operations &amp; Process Improvement</h3>
+  <article class="case">
+    <div class="case-head"><div><div class="case-num">Case 04</div><h4>AI Production Workflow Design for Long-Form Research</h4></div><span class="status">Workflow / process design</span></div>
+    <div class="case-grid">
+      <div>
+        <div class="label">Problem</div>
+        <p>Large AI-assisted writing projects drift when generation begins before structure, source requirements, exclusions, and quality controls are stable. The solution was to design a gated production system rather than ask for “a book” in one pass.</p>
+        <div class="label">Six-phase workflow</div>
+        <div class="flow"><span>Canonical structure</span><b>→</b><span>Chapter skeletons</span><b>→</b><span>Core-ideas expansion</span><b>→</b><span>Drafting</span><b>→</b><span>Revision / alignment</span><b>→</b><span>Supporting artifacts</span></div>
+      </div>
+      <div>
+        <div class="label">Control mechanisms</div>
+        <ul>
+          <li>no prose drafting before the skeleton is approved</li>
+          <li>each section has purpose, claims, examples, exclusions, and tone constraints</li>
+          <li>revision explicitly checks drift, redundancy, overstatement, inconsistency, and conceptual bleed</li>
+          <li>source files are treated as canonical inputs rather than regenerated from memory</li>
+        </ul>
+        <p class="small">This sample demonstrates workflow orchestration: designing the process through which AI contributes, not merely writing prompts for individual outputs.</p>
+        <div class="tags"><span class="tag">workflow design</span><span class="tag">AI orchestration</span><span class="tag">quality gates</span><span class="tag">specification writing</span></div>
+        <a class="case-link" href="ai-workflow-design.html">Read full case study →</a>
+      </div>
+    </div>
+  </article>
+  <h3 class="capability-heading">Engineering Quality &amp; Reliability</h3>
+  <article class="case">
+    <div class="case-head"><div><div class="case-num">Case 02</div><h4>Iterative Technical Diagnosis: Fedora, VPN, Browser Networking</h4></div><span class="status">Resolved troubleshooting case</span></div>
+    <div class="case-grid">
+      <div>
+        <div class="label">Problem</div>
+        <p>A VPN connection on a Fedora laptop was unreliable or slow. Several layers could plausibly be responsible: IPv6 routing, system proxy behavior, VPN configuration, or browser DNS handling.</p>
+        <div class="label">Diagnostic loop</div>
+        <div class="flow"><span>Observe failure</span><b>→</b><span>Test IPv6 hypothesis</span><b>→</b><span>Reject</span><b>→</b><span>Test proxy</span><b>→</b><span>Connection works but slow</span><b>→</b><span>Isolate browser DNS</span></div>
+        <p>The key step was treating each result as evidence that updates the model rather than continuing to defend the first hypothesis.</p>
+      </div>
+      <div>
+        <div class="label">Outcome</div>
+        <p>Disabling Brave's Secure DNS feature removed the slowdown and restored normal page loading. The earlier IPv6 change had not fixed the issue; enabling the system proxy changed the failure into a working-but-slow connection and became an important intermediate clue.</p>
+        <div class="label">What this demonstrates</div>
+        <ul><li>layered systems reasoning</li><li>hypothesis testing</li><li>using negative results productively</li><li>isolating interacting components</li><li>updating the working model as new evidence arrives</li></ul>
+        <div class="tags"><span class="tag">Linux</span><span class="tag">networking</span><span class="tag">diagnostic reasoning</span><span class="tag">human-AI debugging</span></div>
+        <a class="case-link" href="technical-diagnosis.html">Read full case study →</a>
+      </div>
+    </div>
+  </article>
+  <h3 class="capability-heading">Research &amp; Applied AI</h3>
+  <article class="case">
+    <div class="case-head"><div><div class="case-num">Case 01</div><h4>LLM Response Evaluation & Reasoning Quality</h4></div><span class="status">Evaluation practice set</span></div>
     <div class="case-grid">
       <div>
         <div class="label">Problem</div>
@@ -116,30 +185,8 @@ strong{font-weight:760}
       </div>
     </div>
   </article>
-
   <article class="case">
-    <div class="case-head"><div><div class="case-num">Case 02</div><h3>Iterative Technical Diagnosis: Fedora, VPN, Browser Networking</h3></div><span class="status">Resolved troubleshooting case</span></div>
-    <div class="case-grid">
-      <div>
-        <div class="label">Problem</div>
-        <p>A VPN connection on a Fedora laptop was unreliable or slow. Several layers could plausibly be responsible: IPv6 routing, system proxy behavior, VPN configuration, or browser DNS handling.</p>
-        <div class="label">Diagnostic loop</div>
-        <div class="flow"><span>Observe failure</span><b>→</b><span>Test IPv6 hypothesis</span><b>→</b><span>Reject</span><b>→</b><span>Test proxy</span><b>→</b><span>Connection works but slow</span><b>→</b><span>Isolate browser DNS</span></div>
-        <p>The key step was treating each result as evidence that updates the model rather than continuing to defend the first hypothesis.</p>
-      </div>
-      <div>
-        <div class="label">Outcome</div>
-        <p>Disabling Brave's Secure DNS feature removed the slowdown and restored normal page loading. The earlier IPv6 change had not fixed the issue; enabling the system proxy changed the failure into a working-but-slow connection and became an important intermediate clue.</p>
-        <div class="label">What this demonstrates</div>
-        <ul><li>layered systems reasoning</li><li>hypothesis testing</li><li>using negative results productively</li><li>isolating interacting components</li><li>updating the working model as new evidence arrives</li></ul>
-        <div class="tags"><span class="tag">Linux</span><span class="tag">networking</span><span class="tag">diagnostic reasoning</span><span class="tag">human-AI debugging</span></div>
-        <a class="case-link" href="technical-diagnosis.html">Read full case study →</a>
-      </div>
-    </div>
-  </article>
-
-  <article class="case">
-    <div class="case-head"><div><div class="case-num">Case 03</div><h3>Research Architecture: Making a Complex Technical Field Legible</h3></div><span class="status">Research / documentation sample</span></div>
+    <div class="case-head"><div><div class="case-num">Case 03</div><h4>Research Architecture: Making a Complex Technical Field Legible</h4></div><span class="status">Research / documentation sample</span></div>
     <div class="case-grid">
       <div>
         <div class="label">Challenge</div>
@@ -164,63 +211,28 @@ strong{font-weight:760}
       </div>
     </div>
   </article>
-
-  <article class="case">
-    <div class="case-head"><div><div class="case-num">Case 04</div><h3>AI Production Workflow Design for Long-Form Research</h3></div><span class="status">Workflow / process design</span></div>
-    <div class="case-grid">
-      <div>
-        <div class="label">Problem</div>
-        <p>Large AI-assisted writing projects drift when generation begins before structure, source requirements, exclusions, and quality controls are stable. The solution was to design a gated production system rather than ask for “a book” in one pass.</p>
-        <div class="label">Six-phase workflow</div>
-        <div class="flow"><span>Canonical structure</span><b>→</b><span>Chapter skeletons</span><b>→</b><span>Core-ideas expansion</span><b>→</b><span>Drafting</span><b>→</b><span>Revision / alignment</span><b>→</b><span>Supporting artifacts</span></div>
-      </div>
-      <div>
-        <div class="label">Control mechanisms</div>
-        <ul>
-          <li>no prose drafting before the skeleton is approved</li>
-          <li>each section has purpose, claims, examples, exclusions, and tone constraints</li>
-          <li>revision explicitly checks drift, redundancy, overstatement, inconsistency, and conceptual bleed</li>
-          <li>source files are treated as canonical inputs rather than regenerated from memory</li>
-        </ul>
-        <p class="small">This sample demonstrates workflow orchestration: designing the process through which AI contributes, not merely writing prompts for individual outputs.</p>
-        <div class="tags"><span class="tag">workflow design</span><span class="tag">AI orchestration</span><span class="tag">quality gates</span><span class="tag">specification writing</span></div>
-        <a class="case-link" href="ai-workflow-design.html">Read full case study →</a>
-      </div>
-    </div>
-  </article>
 </section>
 
 <section id="capabilities">
-  <h2>Capabilities demonstrated across the work</h2>
-  <div class="grid-3">
-    <div class="card"><h3>Evaluation</h3><p class="small">Compare model outputs, detect unsupported conclusions, identify reasoning defects, apply criteria consistently, and write concise rationales.</p></div>
-    <div class="card"><h3>Research</h3><p class="small">Decompose broad questions, separate evidence from interpretation, maintain competing models, organize sources, and synthesize findings into usable structures.</p></div>
-    <div class="card"><h3>Systems analysis</h3><p class="small">Model interactions, trace failure across layers, identify boundaries and dependencies, and revise hypotheses when observations conflict with the current explanation.</p></div>
-    <div class="card"><h3>Workflow design</h3><p class="small">Turn open-ended work into staged processes with inputs, decision points, exclusions, quality gates, and explicit completion criteria.</p></div>
-    <div class="card"><h3>AI collaboration</h3><p class="small">Use AI for rapid iteration and breadth while maintaining human ownership of framing, verification, correction, and final judgment.</p></div>
-    <div class="card"><h3>Technical communication</h3><p class="small">Translate complex material into clear explanations, specifications, decision logic, and reusable reference structures without losing important distinctions.</p></div>
+  <h2>Capabilities</h2>
+  <div class="grid-2">
+    <div class="card"><h3>Software &amp; technology solutions</h3><p class="small">Independent software development, technology integration, maintainable static sites, Linux systems and practical automation.</p></div>
+    <div class="card"><h3>Operations &amp; process improvement</h3><p class="small">Clarify objectives, structure repeatable workflows, define decision points and make ongoing work easier to maintain.</p></div>
+    <div class="card"><h3>Engineering quality &amp; reliability</h3><p class="small">Investigate failures, assess evidence, verify changes and support portable, recoverable systems.</p></div>
+    <div class="card"><h3>Research &amp; applied AI</h3><p class="small">Evaluate AI outputs, organize research, preserve important distinctions and communicate complex subjects clearly.</p></div>
   </div>
 </section>
 
 <section id="fit">
-  <h2>Best-fit work</h2>
+  <h2>Work together</h2>
   <div class="grid-2">
-    <div class="card">
-      <h3>Immediate fit</h3>
-      <ul><li>AI response evaluator / human rater</li><li>LLM QA and model-quality review</li><li>rubric-based annotation and audit</li><li>research verification / fact checking</li><li>AI-assisted technical or research documentation</li></ul>
-    </div>
-    <div class="card">
-      <h3>Growth path</h3>
-      <ul><li>AI QA test design and failure analysis</li><li>AI research / systems analyst</li><li>AI business-systems or workflow analyst</li><li>AI enablement / workflow orchestration</li><li>small, high-leverage AI-assisted project work</li></ul>
-    </div>
+    <div class="card"><h3>Practical consulting</h3><p>Technology solutions, process improvement, technical research and AI-assisted workflows for problems that need clear thinking and a usable result.</p></div>
+    <div class="card"><h3>How I work</h3><p>Define the outcome, make decisions visible, test against evidence and leave behind work that can be understood and maintained.</p></div>
   </div>
-  <div class="note" style="margin-top:20px">
-    <strong>Positioning</strong>
-    <p class="small" style="margin-top:8px">I am not presenting myself as a machine-learning engineer. My strongest value is at the interface between a difficult problem and an AI system: clarifying the problem, structuring the work, judging output quality, catching failures, and turning the result into a coherent deliverable.</p>
-  </div>
+  <p style="margin-top:22px"><a href="https://www.linkedin.com/in/daniel-taylor-a81a11340/">Connect on LinkedIn</a> · <a href="https://viridianmintpublishing.com/">Visit ViridianMint Publishing</a></p>
 </section>
 </main>
 
-<footer><div class="wrap">Daniel Taylor · Applied AI Evaluation, Research & Systems Analysis · Portfolio prepared 2026</div></footer>
+<footer><div class="wrap">Daniel Lee Taylor · Independent Technology &amp; Operations Consultant</div></footer>
 </body>
 </html>
