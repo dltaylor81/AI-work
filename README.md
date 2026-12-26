@@ -8,6 +8,7 @@ Daniel Lee Taylor is an **Independent Technology & Operations Consultant**, brin
 
 Open [index.html](index.html) in a browser for the website, or read the [Markdown portfolio](portfolio.md).
 
+- [24 Staves — Android source and screenshots](https://github.com/dltaylor81/24-staves) — offline study and journaling with validated imports and local storage.
 - [Case 05 — ViridianMint Publishing](viridianmint-publishing.html): an independent educational publishing platform and controlled static-site release.
 - [Case 04 — AI Production Workflow Design](ai-workflow-design.html): structured, gated production for long-form research.
 - [Case 02 — Iterative Technical Diagnosis](technical-diagnosis.html): a Linux, VPN and browser networking investigation.

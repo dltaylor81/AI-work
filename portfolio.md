@@ -16,6 +16,14 @@ AI supplies breadth, iteration, drafting, comparison and tool assistance. I reta
 
 ## Software & Technology Solutions
 
+### [24 Staves — Moving a journal safely between devices](https://github.com/dltaylor81/24-staves)
+
+I directed development of 24 Staves, an offline Android app for studying Elder Futhark runes, recording casts and keeping a local journal. I used AI assistance to build and test the app with Kotlin, Jetpack Compose and Room.
+
+How can someone move a journal between devices without accidentally overwriting notes? The app validates each JSON file and previews changes before import. It skips identical entries and rejects conflicting IDs. Exports are unencrypted, so users choose where to keep them.
+
+All 38 JVM tests passed. A targeted test on a Galaxy Tab Active3 checked the evidence and citations displayed for all 24 rune profiles.
+
 ### Case 05 — Building a Maintainable Educational Publishing Platform
 
 **Project:** ViridianMint Publishing · **Status:** Operational · **Role:** Independent product owner, technology architect and educational publisher.
